@@ -46,7 +46,7 @@ window.HBC_MEDIA = {
       },
       "slides": [
         {
-          "src": "assets/novas/disposicao01.webp",
+          "src": "assets/novas/disposicao-porta-corrigida.webp",
           "alt": {
             "pt": "Motorista recebe uma família junto a um sedã executivo na entrada de um hotel",
             "en": "Chauffeur welcoming a family beside an executive sedan at a hotel entrance"
@@ -151,7 +151,7 @@ window.HBC_MEDIA = {
       },
       "slides": [
         {
-          "src": "assets/galerias/andre/retrato-escritorio-v2.webp",
+          "src": "assets/galerias/andre/retrato-escritorio-v3.webp",
           "alt": {
             "pt": "André Gregório de camisa e gravata em escritório com luz natural",
             "en": "André Gregório wearing a shirt and tie in a naturally lit office"
@@ -160,10 +160,10 @@ window.HBC_MEDIA = {
           "position": "center 20%"
         },
         {
-          "src": "assets/galerias/andre/retrato-terno-v2.webp",
+          "src": "assets/galerias/andre/retrato-terno-v3.webp",
           "alt": {
-            "pt": "André Gregório de terno em uma recepção corporativa",
-            "en": "André Gregório wearing a suit in a corporate reception"
+            "pt": "André Gregório de terno em seu escritório",
+            "en": "André Gregório wearing a suit in his office"
           },
           "fit": "cover",
           "position": "center 15%"

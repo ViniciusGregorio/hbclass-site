@@ -14,18 +14,18 @@ from urllib.parse import quote, unquote
 GALLERIES = {
     "aeroporto": ("Transfer aeroporto", "Airport transfers", "assets/novas/transferofc001.webp"),
     "corporativo": ("Transporte corporativo", "Corporate transportation", "assets/novas/corporativoofc001.webp"),
-    "disposicao": ("Disposição executiva", "Chauffeur at disposal", "assets/novas/disposicao01.webp"),
+    "disposicao": ("Disposição executiva", "Chauffeur at disposal", "assets/novas/disposicao-porta-corrigida.webp"),
     "eventos": ("Eventos", "Events", "assets/novas/eventos-experiencia-v2.webp"),
     "aviacao": ("Aviação Executiva & FBO", "Executive aviation & FBO", "assets/novas/aviacao-executiva-fbo-helicoptero-v4.webp"),
     "hoteis": ("Hotéis", "Hotels", "assets/novas/hoteis-experiencia-v2.webp"),
     "receptivo": ("Receptivo Executivo", "Executive Meet & Greet", "assets/novas/receptivoexecutivoofc001.webp"),
     "assistants": ("Assistants & Secretaries", "Assistants & Secretaries", "assets/novas/assitantssecretariesofc001.webp"),
     "familyoffice": ("Family Office & Private Clients", "Family Office & Private Clients", "assets/novas/family-office-private-clients-v2.webp"),
-    "andre": ("André Gregório", "André Gregório", "assets/galerias/andre/retrato-escritorio-v2.webp"),
+    "andre": ("André Gregório", "André Gregório", "assets/galerias/andre/retrato-escritorio-v3.webp"),
 }
 EXTENSIONS = {".png", ".webp", ".avif"}
 # Keep previous public URLs available without returning retired portraits to the carousel.
-RETIRED_GALLERY_FILES = {"andre": {"retrato-escritorio.webp", "retrato-terno.webp"}}
+RETIRED_GALLERY_FILES = {"andre": {"retrato-escritorio.webp", "retrato-terno.webp", "retrato-escritorio-v2.webp", "retrato-terno-v2.webp"}}
 HEADER = """/* High Business Class — local photo galleries.
  * Rebuild: python3 scripts/update-galleries.py (from the project root).
  * Edit alt.pt / alt.en for accurate descriptions. Existing descriptions survive rebuilding.
