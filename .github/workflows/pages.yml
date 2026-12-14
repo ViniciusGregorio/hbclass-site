@@ -28,6 +28,8 @@ jobs:
         run: python3 scripts/check-public.py
       - name: Preparar a v2 e atualizar suas galerias
         run: python3 scripts/build-release.py --version evolucao --output dist
+      - name: Verificar SEO e versões de idioma
+        run: python3 scripts/check-seo.py dist
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Enviar os arquivos públicos

@@ -226,7 +226,7 @@
     document.dispatchEvent(new CustomEvent('hbc:language', { detail: { language: language } }));
   }
 
-  document.querySelectorAll('[data-lang]').forEach(function (button) {
+  document.querySelectorAll('button[data-lang]').forEach(function (button) {
     button.addEventListener('click', function () {
       setLanguage(button.dataset.lang);
       emit('language_change', '', 'language_switch');

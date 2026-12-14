@@ -14,6 +14,7 @@
 !/scripts/update-galleries.py
 !/scripts/public_policy.py
 !/scripts/check-public.py
+!/scripts/check-seo.py
 !/versoes/
 /versoes/*
 !/versoes/evolucao/

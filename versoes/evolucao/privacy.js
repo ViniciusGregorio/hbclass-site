@@ -161,6 +161,9 @@
     if (banner) banner.hidden = !available || choice !== null;
     if (policyPage) {
       document.title = translated('Privacidade e cookies | High Business Class', 'Privacy and cookies | High Business Class');
+      document.querySelectorAll('a.brand, a.privacy-back').forEach(function (link) {
+        link.href = lang === 'en' ? (document.documentElement.dataset.homeEn || 'index.html') : 'index.html';
+      });
       document.querySelectorAll('[data-lang]').forEach(function (button) {
         const selected = button.dataset.lang === lang;
         button.setAttribute('aria-pressed', String(selected));

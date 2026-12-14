@@ -186,3 +186,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .links .nav-services-menu a { min-height: 48px; padding: 12px 8px; font-size: 12px; }
   .nav-services-menu a + a { border-top: 0; }
 }
+
+/* Os links de idioma publicados preservam a área clicável dos botões. */
+a.lang-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

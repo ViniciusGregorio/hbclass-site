@@ -11,7 +11,7 @@ SITE = PurePosixPath("versoes/evolucao")
 ROOT_FILES = frozenset({
     ".gitignore", "README.md", ".github/workflows/pages.yml",
     "scripts/build-release.py", "scripts/update-galleries.py",
-    "scripts/public_policy.py", "scripts/check-public.py",
+    "scripts/public_policy.py", "scripts/check-public.py", "scripts/check-seo.py",
 })
 IMAGE_SUFFIXES = frozenset({".png", ".webp", ".avif", ".svg"})
 _PRIVATE_DIRECTORIES = frozenset({"original", "originals", "originais", "raw", "private", "privado"})
