@@ -110,7 +110,7 @@ def seo_homepage(html: str, domain: str, language: str, organization: dict) -> s
              f'<link rel="alternate" hreflang="en" href="https://{domain}/en.html">'
              f'<link rel="alternate" hreflang="x-default" href="https://{domain}/">'
              f'<meta property="og:url" content="{url}">'
-             f'<meta property="og:image" content="https://{domain}/assets/hero-carro-hd.webp">'
+             f'<meta property="og:image" content="https://{domain}/assets/hero-capa-horizontal.webp">'
              '<meta name="twitter:card" content="summary_large_image">'
              '<script type="application/ld+json">' + json.dumps(organization, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
     html = html.replace('</head>', links + '</head>', 1)
