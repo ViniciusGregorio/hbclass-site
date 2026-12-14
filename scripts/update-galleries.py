@@ -25,7 +25,8 @@ GALLERIES = {
 }
 EXTENSIONS = {".png", ".webp", ".avif"}
 # These sections use one fixed image, even when other files remain in their folders.
-SINGLE_IMAGE_GALLERIES = {"disposicao", "andre"}
+SINGLE_IMAGE_GALLERIES = {"disposicao"}
+CURATED_GALLERIES = {"andre": ["assets/galerias/andre/retrato-escritorio-v3.webp", "assets/galerias/andre/retrato-terno-v3.webp"]}
 # Keep previous public URLs available without returning retired portraits to the carousel.
 RETIRED_GALLERY_FILES = {"andre": {"retrato-escritorio.webp", "retrato-terno.webp", "retrato-escritorio-v2.webp", "retrato-terno-v2.webp"}}
 HEADER = """/* High Business Class — local photo galleries.
@@ -105,11 +106,13 @@ def update(site: Path) -> dict:
             for slide in old_entry.get("slides", [])
             if isinstance(slide, dict) and isinstance(slide.get("src"), str)
         }
-        related = [] if key in SINGLE_IMAGE_GALLERIES else old_entry.get("related", [])
+        related = [] if key in SINGLE_IMAGE_GALLERIES or key in CURATED_GALLERIES else old_entry.get("related", [])
         if not isinstance(related, list) or any(not isinstance(item, dict) for item in related):
             raise ValueError(f"{key}: related deve ser uma lista de fotos com src e alt.")
         related = [slide_metadata(local_source(site, item.get("src")), item, generic_alt(key, label_pt, label_en, i + 1)) for i, item in enumerate(related)]
-        sources = [fallback] if key in SINGLE_IMAGE_GALLERIES else [fallback] + [quote(path.relative_to(site).as_posix(), safe="/") for path in files] + [item["src"] for item in related]
+        sources = ([fallback] if key in SINGLE_IMAGE_GALLERIES else CURATED_GALLERIES[key] if key in CURATED_GALLERIES else [fallback] + [quote(path.relative_to(site).as_posix(), safe="/") for path in files] + [item["src"] for item in related])
+        for src in sources:
+            local_source(site, src)
         related_by_src = {item["src"]: item for item in related}
         slides = []
         for position, src in enumerate(dict.fromkeys(sources), start=1):

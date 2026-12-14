@@ -158,6 +158,15 @@ window.HBC_MEDIA = {
           },
           "fit": "cover",
           "position": "center 20%"
+        },
+        {
+          "src": "assets/galerias/andre/retrato-terno-v3.webp",
+          "alt": {
+            "pt": "André Gregório de terno em seu escritório",
+            "en": "André Gregório wearing a suit in his office"
+          },
+          "fit": "cover",
+          "position": "center 15%"
         }
       ]
     }
