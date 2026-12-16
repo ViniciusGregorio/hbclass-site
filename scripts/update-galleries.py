@@ -14,7 +14,7 @@ from urllib.parse import quote, unquote
 GALLERIES = {
     "aeroporto": ("Transfer aeroporto", "Airport transfers", "assets/novas/transferofc001.webp"),
     "corporativo": ("Transporte corporativo", "Corporate transportation", "assets/novas/transporte-corporativo.webp"),
-    "disposicao": ("Disposição executiva", "Chauffeur at disposal", "assets/novas/disposicao-porta-corrigida.webp"),
+    "disposicao": ("Disposição executiva", "Chauffeur at disposal", "assets/novas/disposicao-mao-macaneta.webp"),
     "eventos": ("Eventos", "Events", "assets/novas/eventos-experiencia-v2.webp"),
     "aviacao": ("Aviação Executiva & FBO", "Executive aviation & FBO", "assets/novas/aviacao-executiva-fbo-helicoptero-v4.webp"),
     "hoteis": ("Hotéis", "Hotels", "assets/novas/hoteis-experiencia-v2.webp"),
