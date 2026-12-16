@@ -15,7 +15,7 @@ GALLERIES = {
     "aeroporto": ("Transfer aeroporto", "Airport transfers", "assets/novas/transferofc001.webp"),
     "corporativo": ("Transporte corporativo", "Corporate transportation", "assets/novas/transporte-corporativo.webp"),
     "disposicao": ("Disposição executiva", "Chauffeur at disposal", "assets/novas/disposicao-mao-rostos-v2.webp"),
-    "eventos": ("Eventos", "Events", "assets/novas/eventos-experiencia-v2.webp"),
+    "eventos": ("Eventos", "Events", "assets/novas/eventos-casamento.webp"),
     "aviacao": ("Aviação Executiva & FBO", "Executive aviation & FBO", "assets/novas/aviacao-executiva-fbo-helicoptero-v4.webp"),
     "hoteis": ("Hotéis", "Hotels", "assets/novas/hoteis-experiencia-v2.webp"),
     "receptivo": ("Receptivo Executivo", "Executive Meet & Greet", "assets/novas/receptivoexecutivoofc001.webp"),
@@ -25,7 +25,7 @@ GALLERIES = {
 }
 EXTENSIONS = {".png", ".webp", ".avif"}
 # These sections use one fixed image, even when other files remain in their folders.
-SINGLE_IMAGE_GALLERIES = {"disposicao"}
+SINGLE_IMAGE_GALLERIES = {"disposicao", "eventos"}
 CURATED_GALLERIES = {"andre": ["assets/galerias/andre/retrato-escritorio-v3.webp", "assets/galerias/andre/retrato-terno-v3.webp"]}
 # Keep previous public URLs available without returning retired portraits to the carousel.
 RETIRED_GALLERY_FILES = {"andre": {"retrato-escritorio.webp", "retrato-terno.webp", "retrato-escritorio-v2.webp", "retrato-terno-v2.webp"}}

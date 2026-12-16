@@ -61,10 +61,10 @@ window.HBC_MEDIA = {
       },
       "slides": [
         {
-          "src": "assets/novas/eventos-experiencia-v2.webp",
+          "src": "assets/novas/eventos-casamento.webp",
           "alt": {
-            "pt": "Motorista recebe um casal junto ao carro na chegada a um evento",
-            "en": "Chauffeur welcoming a couple beside the car on arrival at an event"
+            "pt": "Noiva ao lado de um sedã executivo com um homem à porta de um evento",
+            "en": "Bride beside an executive sedan with a man at an event entrance"
           }
         }
       ]
