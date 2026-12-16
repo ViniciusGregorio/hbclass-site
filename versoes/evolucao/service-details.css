@@ -3,6 +3,7 @@ html { scrollbar-gutter: stable; }
 html.service-dialog-open { overflow: hidden; }
 .service { display: flex; flex-direction: column; }
 .service-img { flex-shrink: 0; }
+#servico-corporativo .service-img img { object-position: center 20%; }
 .service-body { display: flex; flex: 1; flex-direction: column; }
 .service-actions {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;

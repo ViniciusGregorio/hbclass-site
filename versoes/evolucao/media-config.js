@@ -31,7 +31,7 @@ window.HBC_MEDIA = {
       },
       "slides": [
         {
-          "src": "assets/novas/corporativoofc001.webp",
+          "src": "assets/novas/transporte-corporativo.webp",
           "alt": {
             "pt": "Passageiro de terno usa notebook no banco traseiro de um veículo executivo",
             "en": "Passenger in a suit using a laptop in the rear seat of an executive vehicle"
