@@ -46,7 +46,7 @@ window.HBC_MEDIA = {
       },
       "slides": [
         {
-          "src": "assets/novas/disposicao-mao-macaneta.webp",
+          "src": "assets/novas/disposicao-mao-rostos-v2.webp",
           "alt": {
             "pt": "Motorista recebe uma família junto a um sedã executivo na entrada de um hotel",
             "en": "Chauffeur welcoming a family beside an executive sedan at a hotel entrance"
