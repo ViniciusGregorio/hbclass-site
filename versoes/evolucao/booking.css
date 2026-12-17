@@ -30,6 +30,7 @@
 .booking-preview-label{margin:0 0 13px;color:var(--hbc-gold,#d8b569);font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
 .booking-vehicle-frame{position:relative;aspect-ratio:1.55;background:var(--hbc-input,#17242c);display:grid;place-items:center;border-block:1px solid var(--hbc-line,#35434a);margin-top:23px;overflow:hidden}
 .booking-vehicle-frame img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.booking-vehicle-frame img[src$="corolla-capa.png"],.booking-selected-vehicle img[src$="corolla-capa.png"]{object-position:center 78%}
 .booking-vehicle-frame img[src="assets/frota/mercedes-capa.webp"]{object-position:center 85%}
 .booking-vehicle-frame img[src="assets/frota/commander-capa.webp"]{object-position:center 80%}
 .booking-vehicle-frame img[src="assets/frota/volvo-capa.webp"]{object-position:center 85%}
