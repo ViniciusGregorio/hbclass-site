@@ -17,7 +17,7 @@ GALLERIES = {
     "disposicao": ("Disposição executiva", "Chauffeur at disposal", "assets/novas/disposicao-mao-rostos-v2.webp"),
     "eventos": ("Eventos", "Events", "assets/novas/eventos-casamento.webp"),
     "aviacao": ("Aviação Executiva & FBO", "Executive aviation & FBO", "assets/novas/aviacao-executiva-fbo-helicoptero-v4.webp"),
-    "hoteis": ("Hotéis", "Hotels", "assets/novas/hoteis-experiencia-v2.webp"),
+    "hoteis": ("Hotelaria e Hospitalidade", "Hotels and Hospitality", "assets/novas/hotelaria-hospitalidade-malas-v2.webp"),
     "receptivo": ("Receptivo Executivo", "Executive Meet & Greet", "assets/novas/receptivoexecutivoofc001.webp"),
     "assistants": ("Assistants & Secretaries", "Assistants & Secretaries", "assets/novas/assitantssecretariesofc001.webp"),
     "familyoffice": ("Family Office & Private Clients", "Family Office & Private Clients", "assets/novas/family-office-private-clients-v2.webp"),

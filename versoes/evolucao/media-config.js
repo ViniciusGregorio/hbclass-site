@@ -86,15 +86,15 @@ window.HBC_MEDIA = {
     },
     "hoteis": {
       "label": {
-        "pt": "Hotéis",
-        "en": "Hotels"
+        "pt": "Hotelaria e Hospitalidade",
+        "en": "Hotels and Hospitality"
       },
       "slides": [
         {
-          "src": "assets/novas/hoteis-experiencia-v2.webp",
+          "src": "assets/novas/hotelaria-hospitalidade-malas-v2.webp",
           "alt": {
-            "pt": "Motorista auxilia um casal na chegada de carro a um hotel",
-            "en": "Chauffeur assisting a couple arriving by car at a hotel"
+            "pt": "Motorista ao lado de um sedã enquanto uma família com malas entra em um hotel",
+            "en": "Chauffeur beside a sedan as a family with luggage enters a hotel"
           }
         }
       ]
