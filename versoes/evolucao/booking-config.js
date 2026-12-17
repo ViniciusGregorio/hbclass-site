@@ -34,7 +34,7 @@ window.HBC_BOOKING_CONFIG = {
   whatsapp: null, // null usa HBC_CONFIG.whatsapp.
   vehicles: [
     {id: 'mercedes', name: 'Mercedes-Benz Classe E', image: 'assets/frota/mercedes-capa.webp', passengers: null, bags: null},
-    {id: 'commander', name: 'Jeep Commander', image: 'assets/frota/commander.webp', passengers: null, bags: null},
+    {id: 'commander', name: 'Jeep Commander', image: 'assets/frota/commander-capa.webp', passengers: null, bags: null},
     {id: 'volvo', name: 'Volvo XC90', image: 'assets/frota/volvo.webp', passengers: null, bags: null},
     {id: 'corolla', name: 'Toyota Corolla Sedan', image: 'assets/frota/corolla.webp', passengers: null, bags: null}
   ],
