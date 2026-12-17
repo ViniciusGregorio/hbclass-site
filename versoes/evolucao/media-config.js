@@ -56,8 +56,8 @@ window.HBC_MEDIA = {
     },
     "eventos": {
       "label": {
-        "pt": "Eventos",
-        "en": "Events"
+        "pt": "Eventos e Convenções",
+        "en": "Events and Conventions"
       },
       "slides": [
         {
