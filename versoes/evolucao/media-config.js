@@ -151,19 +151,19 @@ window.HBC_MEDIA = {
       },
       "slides": [
         {
-          "src": "assets/galerias/andre/retrato-escritorio-v3.webp",
+          "src": "assets/galerias/andre/andre-01.png",
           "alt": {
-            "pt": "André Gregório de camisa e gravata em escritório com luz natural",
-            "en": "André Gregório wearing a shirt and tie in a naturally lit office"
+            "pt": "André Gregório de terno cinza em seu escritório",
+            "en": "André Gregório wearing a gray suit in his office"
           },
           "fit": "cover",
           "position": "center 20%"
         },
         {
-          "src": "assets/galerias/andre/retrato-terno-v3.webp",
+          "src": "assets/galerias/andre/andre-02.png",
           "alt": {
-            "pt": "André Gregório de terno em seu escritório",
-            "en": "André Gregório wearing a suit in his office"
+            "pt": "André Gregório de camisa e gravata em seu escritório",
+            "en": "André Gregório wearing a shirt and tie in his office"
           },
           "fit": "cover",
           "position": "center 15%"

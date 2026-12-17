@@ -21,12 +21,12 @@ GALLERIES = {
     "receptivo": ("Receptivo Executivo", "Executive Meet & Greet", "assets/novas/receptivoexecutivoofc001.webp"),
     "assistants": ("Assistants & Secretaries", "Assistants & Secretaries", "assets/novas/assitantssecretariesofc001.webp"),
     "familyoffice": ("Family Office & Private Clients", "Family Office & Private Clients", "assets/novas/family-office-private-clients-v2.webp"),
-    "andre": ("André Gregório", "André Gregório", "assets/galerias/andre/retrato-escritorio-v3.webp"),
+    "andre": ("André Gregório", "André Gregório", "assets/galerias/andre/andre-01.png"),
 }
 EXTENSIONS = {".png", ".webp", ".avif"}
 # These sections use one fixed image, even when other files remain in their folders.
 SINGLE_IMAGE_GALLERIES = {"disposicao", "eventos"}
-CURATED_GALLERIES = {"andre": ["assets/galerias/andre/retrato-escritorio-v3.webp", "assets/galerias/andre/retrato-terno-v3.webp"]}
+CURATED_GALLERIES = {"andre": ["assets/galerias/andre/andre-01.png", "assets/galerias/andre/andre-02.png"]}
 # Keep previous public URLs available without returning retired portraits to the carousel.
 RETIRED_GALLERY_FILES = {"andre": {"retrato-escritorio.webp", "retrato-terno.webp", "retrato-escritorio-v2.webp", "retrato-terno-v2.webp"}}
 HEADER = """/* High Business Class — local photo galleries.
