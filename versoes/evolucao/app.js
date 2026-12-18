@@ -94,6 +94,8 @@
   let quoteStatusError = false;
   let activeGalleryTrigger = null;
   let galleryReturnFocus = null;
+  let galleryPhotos = [];
+  let galleryIndex = 0;
   const form = document.getElementById('quote-form');
   const fallback = document.getElementById('quote-fallback');
   const menu = document.getElementById('site-nav');
@@ -103,6 +105,9 @@
   const galleryImage = document.getElementById('gallery-image');
   const galleryCaption = document.getElementById('gallery-caption');
   const galleryClose = document.getElementById('gallery-close');
+  const galleryPrevious = document.getElementById('gallery-previous');
+  const galleryNext = document.getElementById('gallery-next');
+  const galleryCount = document.getElementById('gallery-count');
   const translations = [];
 
   function t(key) {
@@ -465,10 +470,22 @@
     galleryImage.src = trigger.dataset.src || '';
     galleryImage.alt = text.alt;
     if (galleryCaption) galleryCaption.textContent = text.caption;
+    if (galleryCount) {
+      galleryCount.textContent = galleryPhotos.length > 1 ? (galleryIndex + 1) + ' / ' + galleryPhotos.length : '';
+      galleryCount.setAttribute('aria-label', (language === 'en' ? 'Photo ' : 'Foto ') + (galleryIndex + 1) + (language === 'en' ? ' of ' : ' de ') + galleryPhotos.length);
+    }
+  }
+
+  function navigateGallery(step) {
+    if (galleryPhotos.length < 2) return;
+    galleryIndex = (galleryIndex + step + galleryPhotos.length) % galleryPhotos.length;
+    activeGalleryTrigger = galleryPhotos[galleryIndex];
+    updateGalleryContent(activeGalleryTrigger);
   }
 
   function restoreGalleryFocus() {
     activeGalleryTrigger = null;
+    galleryPhotos = [];
     if (galleryReturnFocus && galleryReturnFocus.isConnected) galleryReturnFocus.focus({ preventScroll: true });
     galleryReturnFocus = null;
   }
@@ -483,14 +500,24 @@
   }
 
   if (gallery && galleryImage) {
+    // Snapshot each vehicle's original photos before the card carousel changes its main image.
+    const groups = new Map();
+    document.querySelectorAll('.vehicle').forEach(function (vehicle) {
+      groups.set(vehicle, Array.from(vehicle.querySelectorAll('[data-gallery]')).map(function (photo) { return photo.cloneNode(true); }));
+    });
     document.querySelectorAll('[data-gallery]').forEach(function (trigger) {
       trigger.addEventListener('click', function (event) {
         if (!trigger.dataset.src) return;
         event.preventDefault();
         setMenu(false, false);
-        activeGalleryTrigger = trigger;
+        const vehicle = trigger.closest('.vehicle');
+        galleryPhotos = groups.get(vehicle) || [trigger.cloneNode(true)];
+        galleryIndex = Math.max(0, galleryPhotos.findIndex(function (photo) { return photo.dataset.src === trigger.dataset.src; }));
+        activeGalleryTrigger = galleryPhotos[galleryIndex];
         galleryReturnFocus = trigger;
-        updateGalleryContent(trigger);
+        if (galleryPrevious) galleryPrevious.hidden = galleryPhotos.length < 2;
+        if (galleryNext) galleryNext.hidden = galleryPhotos.length < 2;
+        updateGalleryContent(activeGalleryTrigger);
         if (typeof gallery.showModal === 'function') {
           if (!gallery.open) gallery.showModal();
         } else {
@@ -503,6 +530,20 @@
       });
     });
     if (galleryClose) galleryClose.addEventListener('click', closeGallery);
+    if (galleryPrevious) galleryPrevious.addEventListener('click', function () { navigateGallery(-1); });
+    if (galleryNext) galleryNext.addEventListener('click', function () { navigateGallery(1); });
+    let galleryTouch = null;
+    galleryImage.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'touch') galleryTouch = { x: event.clientX, y: event.clientY };
+    });
+    galleryImage.addEventListener('pointerup', function (event) {
+      if (!galleryTouch) return;
+      const dx = event.clientX - galleryTouch.x;
+      const dy = event.clientY - galleryTouch.y;
+      galleryTouch = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) navigateGallery(dx < 0 ? 1 : -1);
+    });
+    galleryImage.addEventListener('pointercancel', function () { galleryTouch = null; });
     gallery.addEventListener('cancel', function (event) { event.preventDefault(); closeGallery(); });
     gallery.addEventListener('close', restoreGalleryFocus);
     gallery.addEventListener('click', function (event) {
@@ -511,6 +552,10 @@
   }
 
   document.addEventListener('keydown', function (event) {
+    if (gallery && gallery.hasAttribute('open') && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); navigateGallery(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); navigateGallery(1); }
+    }
     if (event.key === 'Escape') {
       if (gallery && gallery.hasAttribute('open')) closeGallery();
       else if (serviceNavigation && serviceNavigation.open) {

@@ -188,10 +188,16 @@ a.lang-btn { display: inline-flex; align-items: center; justify-content: center;
 
 /* Convite para compartilhar a experiência no Google. */
 .review-section { background: var(--hbc-surface); border-top: 1px solid var(--hbc-line); }
-.review-inner { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
-.review-inner h2 { font-size: clamp(36px, 3.6vw, 48px); margin-bottom: 12px; }
+.review-inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+.review-copy { max-width: 570px; }
+.review-inner h2 { font-size: clamp(36px, 3.6vw, 48px); line-height: 1.1; margin-bottom: 12px; }
 .review-description { color: var(--hbc-muted); font-size: 13px; line-height: 1.8; margin: 0; }
-.review-inner > .btn { flex-shrink: 0; }
+.review-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 16px 0; border-bottom: 1px solid var(--hbc-gold); color: var(--hbc-text); font-size: 14px; font-weight: 500; text-decoration: none; transition: color .2s, border-color .2s; }
+.review-link:hover { color: var(--hbc-gold); }
+.review-google { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.review-google-icon { display: block; width: 19px; height: 19px; flex-shrink: 0; }
+.review-arrow { width: 17px; height: 17px; margin-left: 8px; color: var(--hbc-gold); transition: transform .2s; }
+.review-link:hover .review-arrow { transform: translateX(4px); }
 @media (max-width: 700px) {
   .review-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
   .review-inner h2 { font-size: 38px; }
