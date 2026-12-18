@@ -269,6 +269,101 @@
     instances.push({ root: root, labels: labels, schedule: schedule, visible: function (value) { state.visible = value; preload(); schedule(); } });
   }
 
+  // Reuse the fleet's existing gallery metadata and enlargement dialog.
+  document.querySelectorAll('.vehicle').forEach(function (vehicle) {
+    const main = vehicle.querySelector('.vehicle-main[data-gallery]');
+    const image = main && main.querySelector('img');
+    const thumbnails = Array.from(vehicle.querySelectorAll('.thumbnail[data-gallery]'));
+    if (!image || !thumbnails.length) return;
+
+    function record(trigger) {
+      const picture = trigger.querySelector('img');
+      return {
+        src: trigger.dataset.src,
+        altPt: trigger.dataset.altPt || trigger.dataset.alt || picture.alt,
+        altEn: trigger.dataset.altEn || trigger.dataset.alt || picture.alt,
+        captionPt: trigger.dataset.captionPt || trigger.dataset.caption || trigger.dataset.altPt || picture.alt,
+        captionEn: trigger.dataset.captionEn || trigger.dataset.caption || trigger.dataset.altEn || picture.alt
+      };
+    }
+    const photos = [record(main)].concat(thumbnails.map(record));
+    const frame = document.createElement('div');
+    frame.className = 'fleet-carousel';
+    frame.setAttribute('role', 'group');
+    main.parentNode.insertBefore(frame, main);
+    frame.appendChild(main);
+    const previous = button('previous');
+    const next = button('next');
+    const count = document.createElement('span');
+    previous.classList.add('fleet-carousel-previous');
+    next.classList.add('fleet-carousel-next');
+    count.className = 'fleet-carousel-count';
+    count.setAttribute('aria-live', 'polite');
+    frame.append(previous, next, count);
+    let current = 0;
+
+    function render() {
+      const photo = photos[current];
+      const english = language() === 'en';
+      const alt = english ? photo.altEn : photo.altPt;
+      const name = vehicle.querySelector('h3').textContent;
+      frame.setAttribute('aria-label', (english ? 'Photos of ' : 'Fotos de ') + name);
+      frame.setAttribute('aria-roledescription', english ? 'carousel' : 'carrossel');
+      previous.setAttribute('aria-label', english ? 'Previous photo' : 'Foto anterior');
+      next.setAttribute('aria-label', english ? 'Next photo' : 'Próxima foto');
+      count.textContent = (current + 1) + ' / ' + photos.length;
+      count.setAttribute('aria-label', (english ? 'Photo ' : 'Foto ') + (current + 1) + (english ? ' of ' : ' de ') + photos.length);
+      if (main.dataset.src !== photo.src) image.src = photo.src;
+      image.alt = alt;
+      main.dataset.src = photo.src;
+      main.dataset.altPt = photo.altPt;
+      main.dataset.altEn = photo.altEn;
+      main.dataset.captionPt = photo.captionPt;
+      main.dataset.captionEn = photo.captionEn;
+      main.setAttribute('aria-label', (english ? 'Enlarge photo: ' : 'Ampliar foto: ') + alt);
+      frame.dataset.fleetCarouselIndex = String(current);
+    }
+
+    function go(step) {
+      current = (current + step + photos.length) % photos.length;
+      render();
+    }
+    previous.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    frame.addEventListener('keydown', function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); go(1); }
+    });
+    let touch = null;
+    let suppressClick = false;
+    main.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'touch') touch = { x: event.clientX, y: event.clientY };
+    });
+    main.addEventListener('pointerup', function (event) {
+      if (!touch) return;
+      const dx = event.clientX - touch.x;
+      const dy = event.clientY - touch.y;
+      touch = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        suppressClick = true;
+        go(dx < 0 ? 1 : -1);
+        window.setTimeout(function () { suppressClick = false; }, 500);
+      }
+    });
+    main.addEventListener('pointercancel', function () { touch = null; });
+    // app.js attaches the gallery listener first; capture prevents a swipe opening it.
+    main.addEventListener('click', function (event) {
+      if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressClick = false; }
+    }, true);
+    document.addEventListener('hbc:language', function (event) {
+      const detail = event.detail || {};
+      activeLanguage = detail.language === 'en' ? 'en' : 'pt';
+      render();
+    });
+    render();
+  });
+
   document.querySelectorAll('[data-carousel]').forEach(enhance);
   if (!instances.length) return;
   if ('IntersectionObserver' in window) {

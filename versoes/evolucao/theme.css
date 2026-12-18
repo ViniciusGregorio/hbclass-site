@@ -185,3 +185,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Os links de idioma publicados preservam a área clicável dos botões. */
 a.lang-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* Convite para compartilhar a experiência no Google. */
+.review-section { background: var(--hbc-surface); border-top: 1px solid var(--hbc-line); }
+.review-inner { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+.review-inner h2 { font-size: clamp(36px, 3.6vw, 48px); margin-bottom: 12px; }
+.review-description { color: var(--hbc-muted); font-size: 13px; line-height: 1.8; margin: 0; }
+.review-inner > .btn { flex-shrink: 0; }
+@media (max-width: 700px) {
+  .review-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
+  .review-inner h2 { font-size: 38px; }
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from html.parser import HTMLParser
 from html import escape, unescape
 import json
@@ -231,6 +232,15 @@ def main():
             copied += 1
         index = temporary / "index.html"
         html = index.read_text(encoding="utf-8")
+        # A changed gallery manifest must receive a new URL, so an older cached
+        # manifest cannot be combined with the current HTML's first image.
+        media_version = hashlib.sha256((temporary / "media-config.js").read_bytes()).hexdigest()[:16]
+        html, replacements = re.subn(
+            r'src="media-config\.js(?:\?[^"#]*)?"',
+            f'src="media-config.js?v={media_version}"', html,
+        )
+        if replacements != 1:
+            raise RuntimeError("Esperada uma referência ao manifesto de mídia na página inicial.")
         organization = organization_data(source, args.domain)
         (temporary / "en.html").write_text(seo_homepage(english_homepage(html), args.domain, "en", organization), encoding="utf-8")
         index.write_text(seo_homepage(html, args.domain, "pt", organization), encoding="utf-8")

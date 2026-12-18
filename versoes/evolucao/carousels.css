@@ -22,6 +22,13 @@
 .hbc-carousel-dot[aria-current=true]:before{background:var(--hbc-gold,#e0c38a);transform:scale(1.45)}
 .hbc-carousel-dot:hover:before{background:#fff}
 .hbc-carousel-pause{border:0;border-left:1px solid rgba(255,255,255,.22);border-radius:0;background:transparent;margin-left:3px;min-width:42px}
+/* Fleet photos keep their original enlargement button and thumbnails without JS. */
+.fleet-carousel{position:relative;touch-action:pan-y}
+.fleet-carousel .hbc-carousel-button{position:absolute;top:50%;z-index:1;transform:translateY(-50%)}
+.fleet-carousel-previous{left:8px}.fleet-carousel-next{right:8px}
+.fleet-carousel-count{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:20px;background:rgba(5,13,18,.86);color:#fff;font-size:11px;line-height:1;pointer-events:none}
+.fleet-carousel .hbc-carousel-button:focus-visible{outline:2px solid #f4d597;outline-offset:2px}
+.vehicle .fleet-carousel:not([data-fleet-carousel-index="0"]) .vehicle-main img{object-position:center}
 @media(max-width:980px){.founder-carousel{aspect-ratio:3/4.4}}
 @media(max-width:700px){.founder-carousel{aspect-ratio:3/3.8}.founder-carousel .hbc-carousel-image{object-position:center 27%}.hbc-carousel-previous{left:7px}.hbc-carousel-next{right:7px}.hbc-carousel-bar{bottom:7px}}
 @media(prefers-reduced-motion:reduce){.hbc-carousel-slide,.hbc-carousel-button,.hbc-carousel-dot:before{transition:none}}
