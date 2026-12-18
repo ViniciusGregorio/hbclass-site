@@ -38,6 +38,7 @@ body { background: var(--hbc-bg); color: var(--hbc-text); }
 .theme-toggle .icon { width: 17px; height: 17px; }
 .header-instagram .icon { width: 20px; height: 20px; }
 .icon-brand { display: block; fill: currentColor; stroke: none; }
+.header-instagram .icon-brand { fill: url(#instagram-gradient); }
 .social-link .icon-brand { width: 18px; height: 18px; }
 .float-wa .icon-brand { width: 29px; height: 29px; }
 .contact-card [data-whatsapp] span { flex: 1; text-align: left; }
